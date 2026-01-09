@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================
+   CUSTOM CSS VARIABLES & BASE STYLES
+   =================================== */
+
+@layer base {
+  :root {
+    /* Color System - Warm Neutrals & Gold Accents */
+    --color-cream-50: #F9F7F4;
+    --color-cream-100: #F3EFE9;
+    --color-warm-200: #E8E0D5;
+    --color-warm-300: #D4C7B3;
+    --color-warm-400: #B8A78E;
+    --color-warm-500: #9C8A6F;
+    --color-warm-600: #7D6E5A;
+    --color-warm-700: #5E5346;
+    --color-warm-800: #3F3832;
+    --color-warm-900: #2A241F;
+    
+    /* Gold Accent System */
+    --color-gold-50: #FFFBF0;
+    --color-gold-100: #FFF4D1;
+    --color-gold-200: #FFE9A3;
+    --color-gold-300: #FFD700;
+    --color-gold-400: #F5C400;
+    --color-gold-500: #E6B800;
+    --color-gold-600: #B8860B;
+    --color-gold-700: #8B6508;
+    
+    /* Spacing Scale */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+  }
+
+  body {
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ===================================
+   CUSTOM UTILITY CLASSES
+   =================================== */
+
+@layer utilities {
+  /* Shadow System */
+  .shadow-gold {
+    box-shadow: 0 8px 24px rgba(230, 184, 0, 0.3);
+  }
+
+  .shadow-gold-lg {
+    box-shadow: 0 12px 32px rgba(230, 184, 0, 0.4);
+  }
+
+  /* Text Gradient */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* ===================================
+   ANIMATION KEYFRAMES
+   =================================== */
+
+/* Scroll Reveal Animation */
+@keyframes revealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Text Reveal (Masked) */
+@keyframes textReveal {
+  0% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Pulse Glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(230, 184, 0, 0.4);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 16px rgba(230, 184, 0, 0.6);
+  }
+}
+
+/* ===================================
+   COMPONENT STYLES
+   =================================== */
+
+/* Navigation Load Animation */
+.nav-load {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-load.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll-triggered Reveal */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-on-scroll.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+.delay-700 { transition-delay: 0.7s; }
+
+/* Text Reveal Wrapper */
+.text-reveal-wrapper {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.text-reveal-content {
+  display: block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.2s ease;
+}
+
+.reveal-active .text-reveal-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Floating Elements */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Backdrop Blur Utilities */
+.backdrop-blur-light {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.backdrop-blur-heavy {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+/* ===================================
+   RESPONSIVE TYPOGRAPHY ADJUSTMENTS
+   =================================== */
+
+@layer base {
+  /* Vietnamese text needs slightly larger sizing */
+  html {
+    font-size: 16px;
+  }
+
+  @media (max-width: 768px) {
+    html {
+      font-size: 15px;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  p {
+    line-height: 1.7;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY ENHANCEMENTS
+   =================================== */
+
+/* Focus States */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================
+   PERFORMANCE OPTIMIZATIONS
+   =================================== */
+
+/* GPU Acceleration Hints */
+.animate-on-scroll,
+.animate-float,
+.text-reveal-content {
+  will-change: transform, opacity;
+}
+
+/* Prevent Layout Shift */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===================================
+   PRINT STYLES
+   =================================== */
+
+@media print {
+  .nav-load,
+  footer {
+    display: none;
+  }
+  
+  body {
+    background: white;
+    color: black;
+  }
+}
